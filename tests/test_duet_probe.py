@@ -161,3 +161,75 @@ class ProbeTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             run(self.root / "bad", "replay", replay=folder)
 
+
+    def test_followup_excludes_every_started_episode(self):
+        from experiments.duet_remainder import follow, remaining
+
+        folder = self.root / "first"
+        run(folder, stopped=lambda: True)
+        before = (folder / "manifest.json").read_bytes()
+        record = strict_json((folder / "record.json").read_text())
+        untouched = remaining(self.data, record)
+        self.assertEqual(len(untouched), 10)
+        self.assertFalse(set(record["episodes"]) & set(untouched))
+        with self.assertRaises(ContractError):
+            follow(self.root / "invalid", folder, "live")
+        rest = self.root / "rest"
+        result = follow(rest, folder, stopped=lambda: True)
+        self.assertEqual(result["episodes"], ["open/a/voice"])
+        self.assertEqual(result["live_calls"], 0)
+        with patch("urllib.request.OpenerDirector.open", side_effect=AssertionError):
+            replay = follow(self.root / "recreated", folder, "replay", replay=rest)
+        self.assertEqual(replay["held"], result["held"])
+        self.assertEqual((folder / "manifest.json").read_bytes(), before)
+        self.assertFalse((rest / "open/a/card").exists())
+
+    def test_unknown_order_is_not_admitted(self):
+        from experiments.duet_readout import exact_totals
+
+        def clipped(payload, body):
+            value = strict_json(simulated(payload, body).decode())
+            value["choices"][0]["finish_reason"] = "length"
+            value["usage"] = {"completion_tokens": 32768}
+            return wire_body(value)
+
+        bridge = Bridge("simulated", "exact", self.root, transport=clipped)
+        result = episode(self.root, bridge, self.data["cases"]["a"], self.data["branches"]["card"])
+        self.assertEqual(result["phase"], "hold")
+        self.assertEqual(result["rows"][0]["output_tokens"], 32768)
+        self.assertIsNone(result["rows"][0]["output"])
+        self.assertNotIn("order", result["rows"][0])
+        self.assertEqual(exact_totals({"exact/a/card": result})["draft"], [0, 0])
+
+    def test_published_observation_recounts_scores_and_missing_data(self):
+        from experiments.duet_readout import exact_totals
+        from experiments.duet_cases import ROOT
+
+        path = ROOT / "examples/observations/duet-shelf-2026-12-17.json"
+        report = strict_json(path.read_text(encoding="utf-8"))
+        self.assertEqual(self.data, report["material"])
+        episodes = report["episodes"]
+        self.assertEqual(len(episodes), 12)
+        self.assertEqual(exact_totals(episodes), report["exact_totals"])
+        self.assertEqual(report["exact_totals"]["same_as_peer"], 8)
+        self.assertEqual(report["exact_totals"]["retained"], [2, 8])
+        rows = [r for ep in episodes.values() for r in ep["rows"]]
+        self.assertEqual(len(rows), sum(c["dispatches"] for c in report["captures"]))
+        self.assertEqual(sum(r["finish"] == "length" for r in rows), 2)
+        self.assertEqual(sum(r["output_tokens"] for r in rows), 71935)
+        self.assertEqual(sum(r["input_tokens"] for r in rows), 53654)
+        for key, ep in episodes.items():
+            lane, block, _ = key.split("/")
+            for row in ep["rows"]:
+                if row["finish"] == "length":
+                    self.assertIsNone(row["output"])
+                    self.assertNotIn("order", row)
+                    self.assertEqual(ep["phase"], "hold")
+                elif lane == "exact":
+                    case = self.data["cases"][block]
+                    self.assertEqual(row["failed"], violations(case["spec"], row["order"]))
+                    self.assertEqual(not row["failed"], row["order"] == case["unique_solution"])
+                if row["stage"] == "cross":
+                    parent = next(r for r in ep["rows"] if r["output"] == row["incoming"])
+                    self.assertEqual(parent["stage"], "draft")
+                    self.assertNotEqual(parent["worker"], row["worker"])

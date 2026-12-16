@@ -4,7 +4,7 @@
 
 Coordinate separate reasoning agents through **versioned public artifacts, scoped proposals, and reversible decisions**. Preserve where an idea came from, return a problem to its producer, and keep useful alternatives without merging agents' private memories or treating their judgments as proof.
 
-> **Status:** research alpha. The reviewed Duet / Breath / Reflux / branching-memory stack is integrated as an **opt-in, host-controlled Python API**, not an autonomous model runner. Its tests establish protocol behavior, not improved reasoning. No real-model experiment of this new stack has run. Historical provider/text observations remain separately documented and unchanged.
+> **Research alpha.** Duet, Breath, Reflux and branch memory form an opt-in, host-controlled Python API. The [paired shelf pilot](docs/DUET_SHELF.md) connects two GPT snapshots to that API. The [Japanese observation report](docs/DUET_SHELF_2026_12_17.md) follows story continuations, incorrect answers and incomplete calls. This exploratory run cannot establish an improvement in reasoning.
 
 ## Three paths, distinct claims
 
@@ -89,13 +89,13 @@ with TemporaryDirectory() as directory:
         assert breath.report()["semantic_status"] == "unassessed"
 ```
 
-For all four mechanisms together, read the [stack guide](docs/INTERVENTION_STACK.md) and the [offline integration test](tests/test_branch_memory.py). A future provider runner must preserve reservation/submit ownership, refusal, pending-call recovery, capture and replay. **No live intervention CLI is supplied yet.**
+For all four mechanisms together, read the [stack guide](docs/INTERVENTION_STACK.md) and the [offline integration test](tests/test_branch_memory.py). Try the [two-lane handoff](docs/DUET_SHELF.md) offline with `python3 -I -S -B experiments/duet_probe.py --out runs/duet`. Live traffic requires an explicit mode.
 
 ## Next experiment: correction without erasing alternatives
 
 The [next experiment plan](docs/INTERVENTION_EXPERIMENT_PLAN.md) is **DRAFT / NOT RUN**. The first proposed comparison starts from identical public artifacts and the same declared finding: fixed-writer revision versus returning that issue to its producer. It measures target correction and collateral preservation separately. Duet scheduling and selected-memory effects are separate later contrasts, not inferred from an all-features-on win.
 
-Before any live run: implement and qualify the new transport/capture bridge offline, freeze tasks and rubrics, separate intervention judgments from evaluation, and obtain explicit execution/budget approval. This README and the plan do not authorize a run.
+The shelf pilot has its own tasks, checks and transport qualification. The proposed correction experiment still needs its own qualification, frozen comparisons, evaluation and execution approval.
 
 ## Existing local and text workflows
 

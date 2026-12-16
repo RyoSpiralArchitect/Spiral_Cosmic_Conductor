@@ -38,3 +38,7 @@ jobs:
         run: |
           python -I -S -B experiments/emergence_probe.py --out runs/emergence-check
           python -I -S -B experiments/emergence_probe.py --mode replay --replay runs/emergence-check --out runs/emergence-check-replay
+      - name: Two-lane GPT handoff simulation and replay (offline)
+        run: |
+          python -I -S -B experiments/duet_probe.py --out runs/duet
+          python -I -S -B experiments/duet_probe.py --mode replay --replay runs/duet --out runs/duet-replay

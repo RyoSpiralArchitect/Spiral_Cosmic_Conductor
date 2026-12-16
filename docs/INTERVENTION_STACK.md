@@ -52,10 +52,11 @@ projected. Reconsideration produces candidates, never automatic adoption.
 
 ## What remains separate
 
-There is no new live intervention CLI or automatic policy. The host chooses
-modes, findings, transitions and memory selections. A future runner must reserve,
-dispatch and submit through the correct owning API, and qualify capture/replay
-before live use. Direct hostile Python is outside the application boundary.
+The host chooses modes, findings, transitions and memory selections.
+The [paired shelf pilot](DUET_SHELF.md) implements a specific two-model
+schedule with offline simulation, explicit live dispatch and replay. Each
+Reflux submission goes through its owning controller. Direct hostile Python
+is outside the application boundary.
 
 No post-hoc observer output is wired into generation. New `yield` results are
 unassessed, not source-checked release. Tasks requiring source fidelity still

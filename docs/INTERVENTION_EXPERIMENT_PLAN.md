@@ -21,10 +21,10 @@ assessments and memory selection are currently trusted-host operations.
 Implemented: scoped public requests, durable reservations, four duet modes,
 evidence-linked phases, producer-targeted returns, critic correction, retained
 branches, and selected-memory projection with current condition evidence.
-Not implemented for this new lane: a provider runner, experiment-level capture and
-request replay, automated finding generation, independent semantic scoring, or a
-live intervention CLI. Existing provider runners are not drop-in proof that the
-new lane is connected. Reflux creates a new **artifact**, not a token-local edit.
+The separate [paired shelf pilot](DUET_SHELF.md) now connects two GPT models,
+captures and replays requests, and derives findings from public puzzle constraints.
+Its results leave the fixed-writer comparison and the G1/G2 runs below open.
+Reflux produces a new **artifact**. The model may change unrelated text as well.
 
 ## 2. Entry gates before generation
 
