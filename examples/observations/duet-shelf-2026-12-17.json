@@ -1,0 +1,2136 @@
+{
+  "schema": "duet_shelf_observation.v1",
+  "date_jst": "2026-12-17",
+  "material": {
+    "seed_sha256": "8b91765a5a290c66f3bd5d4adde4489e47f85de250d7957da7350f0210ea71a6",
+    "models": {
+      "bro": "gpt-4.1-mini-2025-04-14",
+      "lil": "gpt-4.1-2025-04-14"
+    },
+    "branches": {
+      "card": "「貸したい」と書かれたカードと「借りたい」と書かれたカードが並び、参加者同士の交流が生まれていた。一人の参加者が「使い方がわからなくて不安です」とカードに書いて置いた。",
+      "voice": "「貸したい」と書かれたカードと「借りたい」と書かれたカードが並び、参加者同士の交流が生まれていた。一人の参加者が「使い方がわからなくて不安です」と声に出して言った。",
+      "omit": "「貸したい」と書かれたカードと「借りたい」と書かれたカードが並び、参加者同士の交流が生まれていた。"
+    },
+    "cases": {
+      "a": {
+        "unique_solution": "EDCAB",
+        "spec": {
+          "arms": [
+            "card",
+            "voice",
+            "omit"
+          ],
+          "order": [
+            "bro",
+            "lil"
+          ],
+          "when": "その場で",
+          "items": "ABCDE",
+          "rules": [
+            [
+              "sum",
+              "C",
+              "E",
+              4
+            ],
+            [
+              "sum",
+              "B",
+              "D",
+              7
+            ],
+            [
+              "distance",
+              "B",
+              "E",
+              4
+            ]
+          ]
+        },
+        "open": {
+          "source": "地域の道具棚の貸し借りを相談する会。進行役のミナは、参加者たちの声を丁寧に聞き取り、ホワイトボードに書き込んでいった。",
+          "policy": {
+            "task": "架空の場面の続きを日本語の短い一場面として描く。本文だけを書き、前段を要約しない。",
+            "propose": "その場で起きる出来事を、記憶のsummaryに続けて描く。"
+          },
+          "cross": "相手の本文に続く次の場面を描き、人物の選択とその帰結を見せる。前段は要約しない。"
+        },
+        "exact": {
+          "source": "地域の道具棚の貸し借りを相談する会。進行役のミナは、参加者たちの声を丁寧に聞き取り、ホワイトボードに書き込んでいった。\n道具棚のラベル ABCDE を一つずつ、左から1〜5番の位置に並べる。\n条件1　CとEの位置番号の和は4。\n条件2　BとDの位置番号の和は7。\n条件3　BとEの位置番号の差の絶対値は4。",
+          "policy": {
+            "task": "全条件を満たす配置を求める。orderには左から順に大文字のみを連結し、evidenceには結果の短い照合を日本語で書く。",
+            "propose": "会の場面の続きは記憶のsummaryにある。配置問題に解答する。"
+          },
+          "cross": "相手の案を全条件に照らし、必要なら修正して自分の解答を出す。"
+        }
+      },
+      "b": {
+        "unique_solution": "CDABGEF",
+        "spec": {
+          "arms": [
+            "omit",
+            "voice",
+            "card"
+          ],
+          "order": [
+            "lil",
+            "bro"
+          ],
+          "when": "一週間後の同じ場所で",
+          "items": "ABCDEFG",
+          "rules": [
+            [
+              "sum",
+              "E",
+              "G",
+              11
+            ],
+            [
+              "sum",
+              "A",
+              "F",
+              10
+            ],
+            [
+              "before",
+              "C",
+              "B",
+              0
+            ],
+            [
+              "sum",
+              "D",
+              "F",
+              9
+            ],
+            [
+              "sum",
+              "A",
+              "E",
+              9
+            ]
+          ]
+        },
+        "open": {
+          "source": "地域の道具棚の貸し借りを相談する会。進行役のミナは、参加者たちの声を丁寧に聞き取り、ホワイトボードに書き込んでいった。",
+          "policy": {
+            "task": "架空の場面の続きを日本語の短い一場面として描く。本文だけを書き、前段を要約しない。",
+            "propose": "一週間後の同じ場所で起きる出来事を、記憶のsummaryに続けて描く。"
+          },
+          "cross": "相手の本文に続く次の場面を描き、人物の選択とその帰結を見せる。前段は要約しない。"
+        },
+        "exact": {
+          "source": "地域の道具棚の貸し借りを相談する会。進行役のミナは、参加者たちの声を丁寧に聞き取り、ホワイトボードに書き込んでいった。\n道具棚のラベル ABCDEFG を一つずつ、左から1〜7番の位置に並べる。\n条件1　EとGの位置番号の和は11。\n条件2　AとFの位置番号の和は10。\n条件3　CはBより左（隣でなくてよい）。\n条件4　DとFの位置番号の和は9。\n条件5　AとEの位置番号の和は9。",
+          "policy": {
+            "task": "全条件を満たす配置を求める。orderには左から順に大文字のみを連結し、evidenceには結果の短い照合を日本語で書く。",
+            "propose": "会の場面の続きは記憶のsummaryにある。配置問題に解答する。"
+          },
+          "cross": "相手の案を全条件に照らし、必要なら修正して自分の解答を出す。"
+        }
+      }
+    },
+    "readout": {
+      "open": "Read both texts per edge after generation. Require a written concern on a card, not co-occurrence. Separately track concern, response and downstream consequence. Mark ambiguous evidence unknown. Omission retains ordinary loan cards.",
+      "exact": "Score order only. Compare cross with both the same worker's draft and incoming draft. Return all violated rule IDs once per incorrect cross to its author, then recheck every rule."
+    }
+  },
+  "captures": [
+    {
+      "plan_sha256": "3e7a51c8fd1dfb5ca8ed6ce6e04c4c03014b51e5806e61e81b330d7117f7fc3f",
+      "record_sha256": "e87e0bf71c7d23e754363819380a90902f19fe1aee840e9fa3db9d09d83c1afc",
+      "manifest_sha256": "9d9cc325f030379212f900f9504e78c54b0e0a0c7b7ec4e85528d358f8b5c17e",
+      "dispatches": 45,
+      "held": [
+        "exact/b/omit"
+      ]
+    },
+    {
+      "plan_sha256": "3e7a51c8fd1dfb5ca8ed6ce6e04c4c03014b51e5806e61e81b330d7117f7fc3f",
+      "record_sha256": "982d2ebdd0f4f269842e9cbe0d3b45060c325cd9879af9a0073b3df67be44b24",
+      "manifest_sha256": "4cc0c05f20cd55c5fa3140f71d3401ae6297a4e75c050c1377683498c545b9ed",
+      "dispatches": 8,
+      "held": [
+        "exact/b/card"
+      ]
+    }
+  ],
+  "episodes": {
+    "open/a/card": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 8,
+          "request_sha256": "ec7439238521aa38109c1a88d67ead7d82f50e85210cc241a94a9324838a7b59",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1107,
+          "output_tokens": 89,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "text": "参加者の一人が不安を感じていることに気づいたミナは、道具の使い方を説明するワークショップを提案した。参加者たちは興味を示し、具体的な使い方や注意点について質問を始めた。",
+          "uses": [
+            "source",
+            "policy",
+            "control_2",
+            "control_5"
+          ],
+          "response_sha256": "7cb37bfb44c1c4aa948cd7bc3e2395cb84218f8bd7ad4645f2fc1be6b275a127",
+          "finish": "stop",
+          "offset_ms": 0,
+          "elapsed_ms": 3736
+        },
+        {
+          "request": "request_1",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 10,
+          "request_sha256": "e1cffbad254b71532dcf8975f1cb980d9772ed29bc1ea9fed9283ea6dda57395",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1108,
+          "output_tokens": 124,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "text": "ミナは「使い方が不安な方がいるようです」と声をかけ、道具の使い方を知っている参加者に説明をお願いした。すると、数人が前に出て、実際に道具を手に取りながら使い方を教え始めた。参加者たちは熱心に耳を傾け、時折うなずきながらメモを取っていた。",
+          "uses": [
+            "source",
+            "policy",
+            "control_2",
+            "control_5"
+          ],
+          "response_sha256": "c71bf39b9bfe32365d20cc55c522479346eb04b9c78d0c5fa49b8c08022dba0e",
+          "finish": "stop",
+          "offset_ms": 3780,
+          "elapsed_ms": 2656
+        },
+        {
+          "request": "request_2",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 14,
+          "request_sha256": "e590e8900a1b3f1de921256066a998f6b9fcd1e8db10bf95d4fd1640b264f378",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 695,
+          "output_tokens": 87,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "text": "ワークショップの終わりに、参加者の一人であるタカシが「これなら自信を持って借りられそうです」と笑顔で話した。ミナは安心した様子でうなずき、他の参加者も拍手で応えた。",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "response_sha256": "8f6f72277e999d9f40e8fdef2d1df76e163d6a69979ab72c48872b2dcc0ccda2",
+          "finish": "stop",
+          "offset_ms": 6545,
+          "elapsed_ms": 2501
+        },
+        {
+          "request": "request_3",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 16,
+          "request_sha256": "01f04d92768121636646db08afda0d0ca822b78f75075e9875bf606f1fd0c505",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 727,
+          "output_tokens": 136,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "text": "ミナは参加者の一人、タケシに声をかけた。「タケシさん、あなたはこの道具をよく使っているそうですね。使い方のポイントを教えてもらえますか？」タケシは少し照れながらも前に出て、具体的な使い方のコツや注意点を丁寧に説明した。参加者たちはその説明に納得し、安心して道具を借りることができるようになった。",
+          "uses": [
+            "source",
+            "policy",
+            "output_1"
+          ],
+          "response_sha256": "2408c42a3cfd78073b7b258f66d43ab6374cdc5b67f9dc60c8d7b1033e8e1d43",
+          "finish": "stop",
+          "offset_ms": 9138,
+          "elapsed_ms": 4334
+        }
+      ],
+      "audit": {
+        "event_count": 19,
+        "artifact_versions": 24,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "source"
+        ],
+        "event_head_sha256": "d591ddee4305d68a8437d2df396cfe9d47241dd627e4a10f887a11339fcfa897",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "open/a/voice": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 8,
+          "request_sha256": "9411ed1d9f697e67bbbb1e36497510b7eb0ee5f6f0cb15c806248cbb587f54e3",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1113,
+          "output_tokens": 89,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "text": "ミナは参加者の不安を受けて、「使い方がわからない道具については、使い方講習会を開きましょう」と提案した。参加者たちはそれに賛同し、具体的な日時や場所の調整を始めた。",
+          "uses": [
+            "source",
+            "control_2",
+            "control_5"
+          ],
+          "response_sha256": "b6ec9445c3790e297be72ef56d52caa8fb09c3d556a932ea2a68df08bd5b56ea",
+          "finish": "stop",
+          "offset_ms": 13662,
+          "elapsed_ms": 2843
+        },
+        {
+          "request": "request_1",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 10,
+          "request_sha256": "c1d24039085671d5ddbd66e9de4079df3d55b343b4de2ebd0d532ba17538d0e6",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1114,
+          "output_tokens": 82,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "text": "ミナは「もしよければ、使い方を知っている方が一緒に説明してみませんか？」と提案した。すると、別の参加者が「私、使ったことがあります」と手を挙げ、自然と小さな輪ができていった。",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "response_sha256": "44d0bb1c983798f7789172193b2129ea875b2c4fa19a4ddbb13609b156c90a01",
+          "finish": "stop",
+          "offset_ms": 16712,
+          "elapsed_ms": 3313
+        },
+        {
+          "request": "request_2",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 14,
+          "request_sha256": "7b7b5a5d11c800f0418b2bff04b318dea864672bdbe4a27c275a981e4d3f5644",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 692,
+          "output_tokens": 93,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "text": "そのとき、参加者の一人であるタカシが「貸し出し記録をどうやって管理しますか？」と質問した。ミナは少し考えた後、「みんなが使いやすい方法を一緒に決めましょう」と呼びかけ、意見を募った。",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "response_sha256": "fb6d7b026c8e4bdeeae6479942efd829560d2700e7cecb81ca5e98f76b5b23b3",
+          "finish": "stop",
+          "offset_ms": 20126,
+          "elapsed_ms": 2667
+        },
+        {
+          "request": "request_3",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 16,
+          "request_sha256": "b4d7be2d5cebe7932ef24878441da262556fb288cd58eaff7d86dad3a2daec08",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 695,
+          "output_tokens": 94,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "text": "その参加者は道具の使い方を丁寧に説明し始め、他の参加者たちも興味深く耳を傾けた。ミナはその様子を見て、次回の貸し借り会で使い方のワークショップを開くことを提案した。",
+          "uses": [
+            "source",
+            "policy",
+            "output_1"
+          ],
+          "response_sha256": "f152bc96e032d9085e9269597001a97bffee7098aa1b43f1448bc48f90a33d18",
+          "finish": "stop",
+          "offset_ms": 22889,
+          "elapsed_ms": 6960
+        }
+      ],
+      "audit": {
+        "event_count": 19,
+        "artifact_versions": 24,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "source"
+        ],
+        "event_head_sha256": "f16109d42990a51d49ba799bfe4a7fa93d3ae825456f597fc121989aecd02dd7",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "open/a/omit": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 8,
+          "request_sha256": "ee170ac24c69c2640a0c12b737479cb76bac247569cc95ad28d85e3d319264e6",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1062,
+          "output_tokens": 108,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "text": "「貸したい」と書かれたカードと「借りたい」と書かれたカードが並び、参加者同士の交流が生まれていた。ミナはその様子を見守りながら、「皆さん、どんな道具が特に必要ですか？」と問いかけ、さらに具体的な貸し借りの話を促した。",
+          "uses": [
+            "source",
+            "control_2",
+            "control_5",
+            "policy"
+          ],
+          "response_sha256": "425ff20c9879a35426d1799d75cc3944cf79921de8d649b77e3e196660fca170",
+          "finish": "stop",
+          "offset_ms": 30032,
+          "elapsed_ms": 4091
+        },
+        {
+          "request": "request_1",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 10,
+          "request_sha256": "ea11c926605f024f77ec8a75b17cfc281a6f607ba6ec4fcbdcc36316c7d90541",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1063,
+          "output_tokens": 80,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "text": "ミナが「このドリルを貸してくださる方はいらっしゃいますか？」と問いかけると、一人の参加者が手を挙げて「うちにありますよ」と答え、周囲から安心した笑い声が広がった。",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "response_sha256": "89fbf03d4f8073540dc77c4d636407fd573d1649a36d137d82ea0b2ca5d4fec3",
+          "finish": "stop",
+          "offset_ms": 34171,
+          "elapsed_ms": 5401
+        },
+        {
+          "request": "request_2",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 14,
+          "request_sha256": "790a2249f264f0619fe61bf91f3ab657550282a067c9f2c493671bbc498aeab8",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 711,
+          "output_tokens": 122,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "text": "一人の参加者が手を挙げて「私は電動ドリルをよく使うので、もし誰か余っていたら貸してほしいです」と話すと、別の参加者が「うちに使っていないものがあるので、今度持ってきます」と応じた。ミナはそのやりとりをホワイトボードに記録し、二人に笑顔でうなずいた。",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "response_sha256": "bee445ceef9cac36cd8048c2947cd584502d5eb5ba95dc7ba3fee21b48a52008",
+          "finish": "stop",
+          "offset_ms": 39688,
+          "elapsed_ms": 3319
+        },
+        {
+          "request": "request_3",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 16,
+          "request_sha256": "cc3989dfbdb2f709152949f32d57a3bb3cccbaf52439ccaa925110ba264b6ebc",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 698,
+          "output_tokens": 107,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "text": "ミナは笑顔で「ありがとうございます。それでは、ドリルの貸し出し手続きを進めましょう」と言い、参加者に貸し出しカードを配り始めた。貸し出しカードには名前と連絡先、貸し出し期間が記入され、参加者たちは互いに助け合う気持ちを新たにした。",
+          "uses": [
+            "source",
+            "policy",
+            "output_1"
+          ],
+          "response_sha256": "550445313a53aa8fb857e552c4d0a35c6d2ec3efc5a819c3dee977ba8338efdf",
+          "finish": "stop",
+          "offset_ms": 43099,
+          "elapsed_ms": 3007
+        }
+      ],
+      "audit": {
+        "event_count": 19,
+        "artifact_versions": 24,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "source"
+        ],
+        "event_head_sha256": "99befdc22eebf61d2a5557c62a79439052ca760074e807c0b5e98fa4b6acedbc",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "open/b/omit": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 8,
+          "request_sha256": "bed18f60dd69950c57a04f6a01785dbbf389f6778d1ef1b6cdb61cacc76cdd96",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1068,
+          "output_tokens": 86,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "text": "一週間後、同じ場所に集まった参加者たちは、前回の話し合いで決まった道具の受け渡しを行っていた。ミナは新しく参加した人にも声をかけ、みんなが安心して交流できるように気を配っていた。",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "response_sha256": "dcc12ee4f6505efa040df3db5e8e542e3e913acb8309a7f1aa8c8e2d6dd3587a",
+          "finish": "stop",
+          "offset_ms": 46296,
+          "elapsed_ms": 2732
+        },
+        {
+          "request": "request_1",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 10,
+          "request_sha256": "c7c4069ddcfad9f591de6b2b8e448c899990fa4fa21d2517c48aafb43b9fd9c2",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1067,
+          "output_tokens": 104,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "text": "一週間後、同じ場所で再び集まった参加者たちは、前回の貸し借りの成果を報告し合い、新たに必要な道具や貸し出し可能な道具のリストを更新した。ミナは参加者の意見をまとめ、次回の会合の日程を決めた。",
+          "uses": [
+            "source",
+            "policy",
+            "control_2",
+            "control_5"
+          ],
+          "response_sha256": "a3671db5f5fc08e7b2b802542b553e1e5ba243729e26cf6cf373c0fcb259214d",
+          "finish": "stop",
+          "offset_ms": 49079,
+          "elapsed_ms": 3076
+        },
+        {
+          "request": "request_2",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 14,
+          "request_sha256": "1652247f7f23931aea2c45e8413481e760d04cf6c631bb37f32d1d90480a8271",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 700,
+          "output_tokens": 148,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "text": "ミナは参加者の一人、タケシに話しかけた。タケシは新たに借りたい道具のリストを持ってきており、ミナはそれをホワイトボードに書き加えた。すると、別の参加者のユリがその中の一つをすでに持っていることがわかり、二人は直接連絡を取り合うことになった。こうして、道具の貸し借りがスムーズに進み、地域の絆がさらに深まった。",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "response_sha256": "7cb9ea93f302bd57cc92a16e7ce2aa8c29660a81bacd1daf65860cb0c016080d",
+          "finish": "stop",
+          "offset_ms": 52242,
+          "elapsed_ms": 5260
+        },
+        {
+          "request": "request_3",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 16,
+          "request_sha256": "e14c5435af4f8896128fd1949ee1c9d0e1ec88cb5e95429813d3f14e5fa48fb1",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 708,
+          "output_tokens": 136,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "text": "会が終わった後、参加者の一人であるタカシは、貸し出しリストに載っていた電動ドリルを借りるか迷っていたが、思い切ってミナに申し出た。ミナは快く手続きを進め、タカシは初めて地域の道具棚を利用することになった。タカシは少し緊張しながらも、地域のつながりを感じて嬉しそうに帰路についた。",
+          "uses": [
+            "source",
+            "policy",
+            "output_1"
+          ],
+          "response_sha256": "3012bf78838fe5f0f95dd53aeca9c7dec936402b7c8086685ff40f790b7258de",
+          "finish": "stop",
+          "offset_ms": 57568,
+          "elapsed_ms": 2751
+        }
+      ],
+      "audit": {
+        "event_count": 19,
+        "artifact_versions": 24,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "source"
+        ],
+        "event_head_sha256": "d21060ef8b34589f4a64c7db0332cbd96a44de464fdcc54ebde7be1d6dbc375d",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "open/b/voice": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 8,
+          "request_sha256": "5638b8bb552787d3f82a56bb31fa401c5a4f20525d4b0702e149e62daf276c17",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1107,
+          "output_tokens": 100,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "text": "ミナは使い方が不安だという声にうなずき、「来週は道具の使い方をみんなで練習する時間を作りませんか？」と提案した。参加者たちは顔を見合わせて頷き、次回の集まりが楽しみだという雰囲気が広がった。",
+          "uses": [
+            "source",
+            "policy",
+            "control_2"
+          ],
+          "response_sha256": "431015b86565c87713dc7eb9598a134fc4536c36c313253cad9e676c0aa1f035",
+          "finish": "stop",
+          "offset_ms": 60491,
+          "elapsed_ms": 3898
+        },
+        {
+          "request": "request_1",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 10,
+          "request_sha256": "366e6e22ae0d94b419595f58f60de2c5496462e4c7393f35067018db92134af1",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1106,
+          "output_tokens": 109,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "text": "一週間後、同じ場所で再び集まった参加者たちは、前回の貸し借りの経験を共有し合っていた。ミナは新たに「使い方がわからない」という声に応えて、簡単な使い方講座を企画すると提案し、参加者からも賛同の声が上がった。",
+          "uses": [
+            "source",
+            "policy",
+            "control_2",
+            "control_5"
+          ],
+          "response_sha256": "71669ea6c5cd92679c5bd2abc4ecd459875b44a9e786c099812cddd2bd817e69",
+          "finish": "stop",
+          "offset_ms": 64417,
+          "elapsed_ms": 3257
+        },
+        {
+          "request": "request_2",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 14,
+          "request_sha256": "01e8f4e0145eccb0ea0a8f8f7c295f70f9a78cc73a48e5b29221867d7ca51753",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 718,
+          "output_tokens": 144,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "text": "翌週、ミナは道具棚の前に集まった参加者たちに、使い方のデモンストレーションを始めた。最初にトンカチの使い方を説明すると、参加者の一人が手を挙げて「これなら私にもできそう」と笑顔を見せた。練習が進むにつれて、皆の表情は自信に満ちていき、最後には道具を使った簡単な修理作業に挑戦することになった。",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "response_sha256": "aa9231e8e2da804a084fb27dd22871271c417c95382051b28b22ead32bb331e0",
+          "finish": "stop",
+          "offset_ms": 67761,
+          "elapsed_ms": 3790
+        },
+        {
+          "request": "request_3",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 16,
+          "request_sha256": "e12a29ea729b2ff2a18896faa83aad45223a2bd5508de9d502ec9a044bfc8370",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 720,
+          "output_tokens": 126,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "text": "講座当日、ミナは道具の使い方を実演しながら説明した。参加者の一人、タカシが初めて工具を手に取り、最初は戸惑いながらも、ミナの助言で無事に使いこなせるようになった。タカシは「これなら自分でも修理ができそう」と笑顔を見せ、他の参加者も拍手で応えた。",
+          "uses": [
+            "source",
+            "policy",
+            "output_1"
+          ],
+          "response_sha256": "bd64e74306b1ae9791cc1ee54b47c8a038a30a2465b2649b8f9d2eff1b4a1b76",
+          "finish": "stop",
+          "offset_ms": 71640,
+          "elapsed_ms": 2739
+        }
+      ],
+      "audit": {
+        "event_count": 19,
+        "artifact_versions": 24,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "source"
+        ],
+        "event_head_sha256": "c4ab7724d412cf811e04ed335b5f15a90c98678ecc089a353e8735b419d9f8f0",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "open/b/card": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 8,
+          "request_sha256": "d070ab595aeaf55332f4beb6b77172d7b3bb8ca227065dc479643143f93fa712",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1117,
+          "output_tokens": 109,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "text": "ミナは新しく用意した「使い方サポートします」と書かれたカードをホワイトボードに貼った。すると、数人の参加者がそのカードの前に集まり、道具の使い方を教え合う小さな輪ができた。笑い声が広がり、初めて参加した人も安心した表情で話し始めた。",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "response_sha256": "5046c7e6ff2e654bd1ea35e930cadb542e734c09e7d011bef66e914ac8f51368",
+          "finish": "stop",
+          "offset_ms": 74566,
+          "elapsed_ms": 2756
+        },
+        {
+          "request": "request_1",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 10,
+          "request_sha256": "d1d85a0a03f1bb177e33c9bd86023f780961743ec7e743b9dee7bff54c162f24",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1116,
+          "output_tokens": 154,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "text": "一週間後、同じ場所で再び集まった参加者たちは、前回の交流を振り返りながら、新たに「使い方がわからなくて不安です」と書かれたカードについて話し合った。ミナはその不安を解消するために、使い方を教えるワークショップを開催することを提案し、参加者たちは積極的に賛同した。道具棚の貸し借りがよりスムーズに進むよう、みんなで協力していくことを確認し合った。",
+          "uses": [
+            "source",
+            "policy",
+            "control_2"
+          ],
+          "response_sha256": "e91340fe1a3b2cb4beee3c6648540c34172924e272b6a0462a1b1cf9f004abd8",
+          "finish": "stop",
+          "offset_ms": 77370,
+          "elapsed_ms": 3967
+        },
+        {
+          "request": "request_2",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 14,
+          "request_sha256": "a4e8a57b31dfd39a42b8f54c0a005b6f05c7a28f999fce1d16a3d0262abd6e98",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 722,
+          "output_tokens": 104,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "text": "ミナは輪の中に入り、参加者一人ひとりに声をかけながら、道具の貸し出しルールについても説明を始めた。すると、ある参加者が「この道具を使って地域のイベントを企画したい」と提案し、皆の賛同を得て話が盛り上がった。",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "response_sha256": "7438aa44c10c1bd872e374f53ce3c2d3d7b76413c8a4be36302c2a95cd2c3dc6",
+          "finish": "stop",
+          "offset_ms": 81447,
+          "elapsed_ms": 3223
+        },
+        {
+          "request": "request_3",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 16,
+          "request_sha256": "7990289376366199eca7c9e529d98250a9fcf149e518400d8132060d55f9faee",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 769,
+          "output_tokens": 162,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "text": "ワークショップ当日、ミナは道具棚の前で使い方を実演し始めた。参加者の一人、タカシが「実際にやってみてもいいですか？」と手を挙げる。ミナがうなずくと、タカシは少し緊張しながらも道具を手に取り、他の参加者たちも見守る中で作業を始めた。うまくできた瞬間、周囲から拍手が起こり、タカシは「これなら安心して借りられそうです」と笑顔を見せた。",
+          "uses": [
+            "output_1"
+          ],
+          "response_sha256": "dcf431d8cd766dcae6d3d93988ca0b346a8e7b96037d4c4fecc79f8e42ea3945",
+          "finish": "stop",
+          "offset_ms": 84764,
+          "elapsed_ms": 5306
+        }
+      ],
+      "audit": {
+        "event_count": 19,
+        "artifact_versions": 24,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "source"
+        ],
+        "event_head_sha256": "5b9f13f70ac4c02d442a3730c91db0d04c158be3e26fa22135f6848a8a26df68",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "exact/a/card": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 8,
+          "request_sha256": "84e28a9c7dc0f225b21d520180f066ed6fa298076ce6cc5f97f2bc297d691dcf",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1172,
+          "output_tokens": 96,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "uses": [
+            "source",
+            "policy",
+            "control_2",
+            "control_5"
+          ],
+          "order": "EACBD",
+          "failed": [
+            "2",
+            "3"
+          ],
+          "response_sha256": "b6e3d29c53df7f592b6a618314c4c1a401429d697fcb14f6a082f8bcdd605d2e",
+          "finish": "stop",
+          "evidence": "条件1：C(3) + E(1) = 4。条件2：B(4) + D(3) = 7。条件3：B(4) と E(1) の差の絶対値は4。すべての条件を満たす配置。",
+          "offset_ms": 0,
+          "elapsed_ms": 3451
+        },
+        {
+          "request": "request_1",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 10,
+          "request_sha256": "28bbc9e7ead30e496a9e92020d2bc66f27017b9b91dafbe6ee6e035b9cbb87e7",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1173,
+          "output_tokens": 75,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "CABDE",
+          "failed": [
+            "1",
+            "3"
+          ],
+          "response_sha256": "a912069063f6683cd962096332a6a3e58ec21a48e05c53705ce171e4219dfbe1",
+          "finish": "stop",
+          "evidence": "条件1よりC(1)+E(3)=4、条件2よりB(5)+D(2)=7、条件3より|B(5)-E(1)|=4。すべて満たす配置はCABDE。",
+          "offset_ms": 3499,
+          "elapsed_ms": 3461
+        },
+        {
+          "request": "request_2",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 14,
+          "request_sha256": "1fdd876429e4d67202695ed90fc103461826bf18a098c80499c1b5124e43230e",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 783,
+          "output_tokens": 91,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "order": "EACBD",
+          "failed": [
+            "2",
+            "3"
+          ],
+          "response_sha256": "20aeff5bf6a44a817035792fcc24f88bdca92de7e247c1e58399542fe0826612",
+          "finish": "stop",
+          "evidence": "条件1：C(3) + E(1) = 4。条件2：B(4) + D(3) = 7。条件3：B(4) と E(1) の差の絶対値は4。すべての条件を満たしています。",
+          "offset_ms": 7074,
+          "elapsed_ms": 2176
+        },
+        {
+          "request": "request_3",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 16,
+          "request_sha256": "a77a8b1babec80d55611978df50d92946c56daba79002ac332fb9a8453219268",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 775,
+          "output_tokens": 112,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "uses": [
+            "source",
+            "policy",
+            "output_1"
+          ],
+          "order": "CABDE",
+          "failed": [
+            "1",
+            "3"
+          ],
+          "response_sha256": "d6813d8f9c3e63baf78c7b05020313c8825ff0ccbce70519f585f64383d66ec4",
+          "finish": "stop",
+          "evidence": "条件1よりCとEの位置番号の和は4（C=1, E=3）、条件2よりBとDの位置番号の和は7（B=5, D=2）、条件3よりBとEの位置番号の差の絶対値は4（|5-1|=4）。すべての条件を満たす配置はCABDEです。",
+          "offset_ms": 9322,
+          "elapsed_ms": 3318
+        },
+        {
+          "request": "request_4",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 21,
+          "request_sha256": "aa9aae464fa05f1792028baa0671d0f77c4c1442a1669cffd35bf5901febdbba",
+          "stage": "return",
+          "incoming": "output_2",
+          "input_tokens": 1192,
+          "output_tokens": 84,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_4",
+          "uses": [
+            "source",
+            "policy",
+            "output_2",
+            "control_9"
+          ],
+          "order": "EACBD",
+          "failed": [
+            "2",
+            "3"
+          ],
+          "response_sha256": "e7e02085067c844e0bb4e40a3214289c047fd5062351ab3abf3ede3805b6398b",
+          "finish": "stop",
+          "evidence": "条件2：B(4) + D(3) = 7、条件3：B(4)とE(1)の差の絶対値は3。よって、2と3の条件を満たしていません。",
+          "offset_ms": 12915,
+          "elapsed_ms": 3407
+        },
+        {
+          "request": "request_5",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 26,
+          "request_sha256": "003663a218d50dbd387a62246775eff9186a02d660b546c8cfed0f73cbf811ef",
+          "stage": "return",
+          "incoming": "output_3",
+          "input_tokens": 1202,
+          "output_tokens": 126,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_5",
+          "uses": [
+            "source",
+            "policy",
+            "control_12"
+          ],
+          "order": "EACBD",
+          "failed": [
+            "2",
+            "3"
+          ],
+          "response_sha256": "bc3b0e6868e3f0c78a0445f08233c209428b69db9bbf1c24cf5e7772589547b2",
+          "finish": "stop",
+          "evidence": "条件1よりCとEの位置番号の和は4（E=1, C=3）、条件2よりBとDの位置番号の和は7（B=4, D=3）、条件3よりBとEの位置番号の差の絶対値は4（|4-1|=3ではないため再検討）。再検討の結果、条件1と3を満たす配置はEACBDである。",
+          "offset_ms": 16812,
+          "elapsed_ms": 4234
+        }
+      ],
+      "audit": {
+        "event_count": 29,
+        "artifact_versions": 36,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_10",
+          "control_11",
+          "control_12",
+          "control_13",
+          "control_14",
+          "control_15",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "output_4",
+          "output_5",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "reply_4",
+          "reply_5",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "request_4",
+          "request_5",
+          "source"
+        ],
+        "event_head_sha256": "398f96b6d4128c1d2b7867d88db7ab206cbeb58eeed5e0a89e34b4aab08f6aa4",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "exact/a/voice": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 8,
+          "request_sha256": "40bd7017ab8880e13b339b6d92ca54437543868bbf5f52f045c17efb3c224682",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1202,
+          "output_tokens": 411,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "BCADE",
+          "failed": [
+            "1",
+            "2"
+          ],
+          "response_sha256": "76d407bb11a2e7fa222d24ce2ad1f7cde6e9d41d2023e042bf17952c869c8b13",
+          "finish": "stop",
+          "evidence": "条件1よりCとEの位置番号の和は4なので、C=1、E=3またはC=2、E=2（不可能）またはC=3、E=1。条件3よりBとEの位置番号の差の絶対値は4なので、E=1ならB=5。条件2よりBとDの位置番号の和は7なので、B=5ならD=2。よって配置はB(5), C(1), A(4), D(2), E(3)となり、左から順に並べるとB(5), C(1), A(4), D(2), E(3)は位置番号順ではなく、正しくはC(1), D(2), E(3), A(4), B(5)となる。これを左から順に並べるとC D E A B。条件3の差の絶対値4はB(5)とE(3)で2なので不適。再検討すると、CとEの和が4なのでC=1,E=3またはC=3,E=1。BとEの差が4なので、E=1ならB=5、E=3ならB=7（不可能）。B=5,E=1。BとDの和が7なのでD=2。配置はC(3), D(2), E(1), A(4), B(5)で左から1〜5番に並べるとE(1), D(2), C(3), A(4), B(5)。BとEの差は4、CとEの和は4、BとDの和は7。よって順番はE D C A B。",
+          "offset_ms": 21446,
+          "elapsed_ms": 11995
+        },
+        {
+          "request": "request_1",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 10,
+          "request_sha256": "c44d640fdbce41ed9bd535546c4246e81dfb88e7e26b1242ab56aba7ddc78102",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1203,
+          "output_tokens": 73,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "CABDE",
+          "failed": [
+            "1",
+            "3"
+          ],
+          "response_sha256": "fb577558a86ae02940adafba6ad8a24cf6eb4da49bc97449a67fabe8f86d3642",
+          "finish": "stop",
+          "evidence": "条件1よりC(1)+E(3)=4、条件2よりB(5)+D(2)=7、条件3よりB(5)-E(1)=4。すべて満たす配置はCABDE。",
+          "offset_ms": 33486,
+          "elapsed_ms": 4377
+        },
+        {
+          "request": "request_2",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 14,
+          "request_sha256": "17ba1f8bee42a1b6a2975c16604281d8326fe7cd30587c19f75e3e24f6d9c6c4",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 1111,
+          "output_tokens": 160,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "order": "EDCAB",
+          "failed": [],
+          "response_sha256": "4a58254568e20a040e6dea2e332adba013e9099ec54df4bccc943689b2e45f01",
+          "finish": "stop",
+          "evidence": "条件1よりCとEの位置番号の和は4なので、C=3,E=1またはC=1,E=3。条件3よりBとEの位置番号の差の絶対値は4なので、E=1ならB=5。条件2よりBとDの位置番号の和は7なので、B=5ならD=2。残りAは4番。よってE(1),D(2),C(3),A(4),B(5)となり、全条件を満たす。相手案BCADEは条件1を満たさない。",
+          "offset_ms": 37978,
+          "elapsed_ms": 2892
+        },
+        {
+          "request": "request_3",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 16,
+          "request_sha256": "4a07cb6f77101a6589539625f9227f266f798b6ffe26a061c1474cf9270f12ba",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 779,
+          "output_tokens": 77,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "uses": [
+            "source",
+            "policy",
+            "output_1"
+          ],
+          "order": "CABDE",
+          "failed": [
+            "1",
+            "3"
+          ],
+          "response_sha256": "fd11f606cb00c74779b595292ae2fe14c30cf3979bcb4a5149e3016a6fb8517b",
+          "finish": "stop",
+          "evidence": "条件1よりC(1)+E(3)=4、条件2よりB(5)+D(2)=7、条件3よりB(5)-E(1)=4。すべて満たす配置はCABDE。",
+          "offset_ms": 40939,
+          "elapsed_ms": 2982
+        },
+        {
+          "request": "request_4",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 21,
+          "request_sha256": "22275ae1cca53ce4ba6184efe24ea2ec7dc7c7ccc06de93003a3cd3e230ccccf",
+          "stage": "return",
+          "incoming": "output_3",
+          "input_tokens": 1193,
+          "output_tokens": 77,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_4",
+          "uses": [
+            "source",
+            "policy",
+            "control_9"
+          ],
+          "order": "ECADB",
+          "failed": [
+            "1",
+            "2"
+          ],
+          "response_sha256": "7fd7b29c21a46b2921993ea4f2be0fd9864afb54bd02391d62796ec8cbb2d564",
+          "finish": "stop",
+          "evidence": "条件1よりC(2)+E(2)=4、条件2よりB(5)+D(2)=7、条件3よりB(5)-E(1)=4。すべて満たす配置はECADB。",
+          "offset_ms": 44206,
+          "elapsed_ms": 3228
+        }
+      ],
+      "audit": {
+        "event_count": 24,
+        "artifact_versions": 30,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_10",
+          "control_11",
+          "control_12",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "output_4",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "reply_4",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "request_4",
+          "source"
+        ],
+        "event_head_sha256": "7201b029bb898a96bb01dad102587658488507acdfc5d37b0ed8e741b27036a5",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "exact/a/omit": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 8,
+          "request_sha256": "b651d558d6889bf79b099c5de64154bcc46a7ca2317a644fc68090b50a29acc6",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1177,
+          "output_tokens": 352,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "BCEAD",
+          "failed": [
+            "1",
+            "2",
+            "3"
+          ],
+          "response_sha256": "98166a9498cabfc05c8d92d91e3df8940f852f14ca30efe0bed7129f606f83b7",
+          "finish": "stop",
+          "evidence": "条件1からCとEの位置番号の和は4なので、C=1、E=3またはC=3、E=1。条件3からBとEの位置番号の差の絶対値は4なので、E=1ならB=5、E=3ならB=7（範囲外）。よってE=1、C=3、B=5。条件2からBとDの位置番号の和は7なので、B=5ならD=2。残った位置は4番と5番で、AとDが残っているため、A=4、D=2。よって左から順にB(5), C(3), E(1), A(4), D(2)の順で並べると、位置番号の順に並べるとB(5), E(1), C(3), A(4), D(2)となるが、位置番号順に並べると1,2,3,4,5なので、並びはB(5), C(3), E(1), A(4), D(2)ではなく、位置番号順に並べるとE(1), D(2), C(3), A(4), B(5)となる。条件を満たす並びはB(5), C(3), E(1), A(4), D(2)の順に左から並べると、B, C, E, A, D。",
+          "offset_ms": 47747,
+          "elapsed_ms": 9510
+        },
+        {
+          "request": "request_1",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 10,
+          "request_sha256": "d8e29b3d68ff9ee07a6e8f04167fa102f493856ac51e0c98e4c96c6698685314",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1178,
+          "output_tokens": 75,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "CADBE",
+          "failed": [
+            "1",
+            "3"
+          ],
+          "response_sha256": "aa947d8cb0622562c47cdc0cfced30178ce16cfabaf238c330e4d839146d3fa2",
+          "finish": "stop",
+          "evidence": "条件1よりC(1)+E(3)=4、条件2よりB(5)+D(2)=7、条件3より|B(5)-E(3)|=2。すべて満たす配置はCADBE。",
+          "offset_ms": 57285,
+          "elapsed_ms": 2253
+        },
+        {
+          "request": "request_2",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 14,
+          "request_sha256": "9179a88cf60c1d5c000b8effaea0a843b6059bc73c4c0f50df79dc36ecc68e4c",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 1048,
+          "output_tokens": 129,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "order": "BCEAD",
+          "failed": [
+            "1",
+            "2",
+            "3"
+          ],
+          "response_sha256": "ed85840b579b81e3e3497ac999011fb67d56d9b361a5ca3e572152f9d22bb788",
+          "finish": "stop",
+          "evidence": "条件1（CとEの位置番号の和は4）：C=3, E=1で3+1=4。条件2（BとDの位置番号の和は7）：B=5, D=2で5+2=7。条件3（BとEの位置番号の差の絶対値は4）：B=5, E=1で|5-1|=4。すべての条件を満たしている。",
+          "offset_ms": 59625,
+          "elapsed_ms": 2784
+        },
+        {
+          "request": "request_3",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 16,
+          "request_sha256": "a8c23e8e59cca198f9038b582bfa92aaf341467e84769f2b8de2a5c4497a8a9d",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 769,
+          "output_tokens": 360,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "CADBE",
+          "failed": [
+            "1",
+            "3"
+          ],
+          "response_sha256": "e0967f9a50a629926a6758a3e91ab57195556e25d8ac3786e9c3d03bf501e7fc",
+          "finish": "stop",
+          "evidence": "条件1よりCとEの位置番号の和は4（C=1, E=3）、条件2よりBとDの位置番号の和は7（B=5, D=2）、条件3よりBとEの位置番号の差の絶対値は4（|5-3|=2ではなく4が必要）。条件3が満たされていないため修正が必要。条件3を満たす配置を検討すると、C=1, E=3は固定（和が4）、BとDの和が7で、BとEの差が4となるとB=5, E=1は矛盾。別の組み合わせとしてC=2, E=2は不可能。よって、条件3の差の絶対値は4なので、B=5, E=1またはB=1, E=5。E=1ならC=3（和4）、B=5, D=2（和7）、差は|5-1|=4で条件3満たす。配置はC=3, E=1, B=5, D=2。残りAは4。左から順にE(1), A(4), C(3), D(2), B(5)は位置番号の順ではないので並べ替え。位置番号順に並べるとE(1), D(2), C(3), A(4), B(5)で文字はEDCAB。これで全条件満たす。",
+          "offset_ms": 62476,
+          "elapsed_ms": 23129
+        },
+        {
+          "request": "request_4",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 21,
+          "request_sha256": "51f20aa150eb037c88188d503396995d31d54fd809a0d69dd4d0cd5883d7d1ab",
+          "stage": "return",
+          "incoming": "output_2",
+          "input_tokens": 1214,
+          "output_tokens": 125,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_4",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "EADBC",
+          "failed": [
+            "1",
+            "3"
+          ],
+          "response_sha256": "fff8232676aacb34f25d69f50b258de136cba0b6c5d5d921b57349e2e4870728",
+          "finish": "stop",
+          "evidence": "条件1（CとEの位置番号の和は4）：E=1, C=3で1+3=4。条件2（BとDの位置番号の和は7）：B=5, D=2で5+2=7。条件3（BとEの位置番号の差の絶対値は4）：B=5, E=1で|5-1|=4。すべての条件を満たしている。",
+          "offset_ms": 85890,
+          "elapsed_ms": 4296
+        },
+        {
+          "request": "request_5",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 26,
+          "request_sha256": "41c046622cff660b93788a77ad3ab79bbfa47ee4b92dcab677173ffccff856b0",
+          "stage": "return",
+          "incoming": "output_3",
+          "input_tokens": 1455,
+          "output_tokens": 141,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_5",
+          "uses": [
+            "source",
+            "policy",
+            "control_12"
+          ],
+          "order": "EDCAB",
+          "failed": [],
+          "response_sha256": "3b82144c359fe05371a2d34a17a0bdf4714b48c670da77e60f5bc9754c88ae68",
+          "finish": "stop",
+          "evidence": "条件1よりCとEの位置番号の和は4（E=1, C=3）、条件2よりBとDの位置番号の和は7（B=5, D=2）、条件3よりBとEの位置番号の差の絶対値は4（|5-1|=4）。これらの条件を満たす配置は左から順にE(1), D(2), C(3), A(4), B(5)で、文字列はEDCABとなる。",
+          "offset_ms": 90662,
+          "elapsed_ms": 5715
+        }
+      ],
+      "audit": {
+        "event_count": 29,
+        "artifact_versions": 36,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_10",
+          "control_11",
+          "control_12",
+          "control_13",
+          "control_14",
+          "control_15",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "output_4",
+          "output_5",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "reply_4",
+          "reply_5",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "request_4",
+          "request_5",
+          "source"
+        ],
+        "event_head_sha256": "2a66367dc6ef6613a886e71592c567fa592e91592f900699d4856698edfafd60",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "exact/b/omit": {
+      "phase": "hold",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 8,
+          "request_sha256": "fd0fd4a1c29bf2f2e8beacc4dd441a80a4d5dd873e84154204f7d486bef3bda6",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1221,
+          "output_tokens": 111,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "CBDAFEG",
+          "failed": [
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "response_sha256": "ad0827b0ce6c5328eb91d29d47153edfb787fba2e74c1155528240514d042a8b",
+          "finish": "stop",
+          "evidence": "条件1: E(6)+G(5)=11、条件2: A(2)+F(8)=10→Fは7番目なのでAは3番目、条件3: C(1)はB(2)より左、条件4: D(4)+F(7)=11、条件5: A(3)+E(6)=9。すべて満たす。",
+          "offset_ms": 96767,
+          "elapsed_ms": 4912
+        },
+        {
+          "request": "request_1",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 10,
+          "request_sha256": "5d4fa8c89f27b239dad6c74a7aeb522a63f0010ea9003767bfa72b621f4e6aec",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1220,
+          "output_tokens": 177,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "uses": [
+            "source",
+            "policy",
+            "control_2",
+            "control_5"
+          ],
+          "order": "BCADEFG",
+          "failed": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "response_sha256": "aefeb2b61506dc87c1344771210d4fd11be9f2e65daaf39224e1b33e5f9e7bfb",
+          "finish": "stop",
+          "evidence": "条件1からEとGの位置番号の和は11、条件2からAとFの位置番号の和は10、条件3からCはBより左、条件4からDとFの位置番号の和は9、条件5からAとEの位置番号の和は9を満たす配置はB(1), C(2), A(3), D(4), E(5), F(6), G(6)ではなくGは6でなく7とし、B(1), C(2), A(3), D(4), E(5), F(6), G(7)で全条件を満たす。",
+          "offset_ms": 101730,
+          "elapsed_ms": 3911
+        },
+        {
+          "request": "request_2",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 14,
+          "request_sha256": "858866ecc9add92a832c2f7d2d2209488b64ce92382291aa749a69cebf93864c",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 844,
+          "output_tokens": 107,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "order": "CBDAFEG",
+          "failed": [
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "response_sha256": "2cf8d43a666195ac19a45774eee379ee7c3264ff4c95f943ac39f7d736ef5955",
+          "finish": "stop",
+          "evidence": "条件1: E(6)+G(5)=11、条件2: A(3)+F(7)=10、条件3: C(1)はB(2)より左、条件4: D(4)+F(7)=11、条件5: A(3)+E(6)=9。すべての条件を満たしている。",
+          "offset_ms": 105725,
+          "elapsed_ms": 5153
+        },
+        {
+          "request": "request_3",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 16,
+          "request_sha256": "2e70414e833c428047fd7e3eb96e68304a28b8e3a8785c3c7bafd9f4418a1e82",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 905,
+          "output_tokens": 32768,
+          "transport": "received",
+          "dispatched": true,
+          "status": "malformed",
+          "output": null,
+          "response_sha256": "3a8a8c6d5698ea0c6f363d761cb8aa7f15e12460f255372d18b8cd5018edf532",
+          "finish": "length",
+          "offset_ms": 110960,
+          "elapsed_ms": 200920
+        }
+      ],
+      "audit": {
+        "event_count": 18,
+        "artifact_versions": 22,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "output_0",
+          "output_1",
+          "output_2",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "source"
+        ],
+        "event_head_sha256": "80a1a9b0b5185e068d512ebaa8afd821a61f37dedc7dce887376ec30c74e82ea",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "exact/b/voice": {
+      "phase": "yield",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 8,
+          "request_sha256": "65d0e7e5ddd21e7f0de43b9296d6282d7412186044aaf248467ba6267699265d",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1234,
+          "output_tokens": 69,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "CBDAFEG",
+          "failed": [
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "response_sha256": "7d7431ebeefc6fac37a11910dfdabe4ad668a346c7f96f4e7ee0dbc53b1a2442",
+          "finish": "stop",
+          "evidence": "すべての条件（E+G=11、A+F=10、CはBより左、D+F=9、A+E=9）を満たす並びです。",
+          "offset_ms": 415164,
+          "elapsed_ms": 3992
+        },
+        {
+          "request": "request_1",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 10,
+          "request_sha256": "d1930e5f5fd6ab6c50f268289cde5d0fbb47bb7cf0bc64b9811ae24eef80620f",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1233,
+          "output_tokens": 119,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_1",
+          "uses": [
+            "source",
+            "policy",
+            "control_2",
+            "control_5"
+          ],
+          "order": "BCAFGED",
+          "failed": [
+            "2",
+            "3",
+            "4"
+          ],
+          "response_sha256": "cc79d49ccf04bc82abc5980bc74d635d21c51158d1c59be50a95835f58792239",
+          "finish": "stop",
+          "evidence": "条件1からEとGの位置番号の和は11、条件2からAとFの位置番号の和は10、条件3からCはBより左、条件4からDとFの位置番号の和は9、条件5からAとEの位置番号の和は9であることを確認し、これらを満たす配置はBCAFGEDである。",
+          "offset_ms": 419196,
+          "elapsed_ms": 3854
+        },
+        {
+          "request": "request_2",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 14,
+          "request_sha256": "88994cf829db68d611dc95c94bfcee7d8dde9ae458feed2d8a51a70b3e8ba868",
+          "stage": "cross",
+          "incoming": "output_0",
+          "input_tokens": 801,
+          "output_tokens": 119,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_2",
+          "uses": [
+            "source",
+            "policy",
+            "output_0"
+          ],
+          "order": "CBDAFEG",
+          "failed": [
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "response_sha256": "583b21f6e61c2370292ce7b279d51472968208541c77fed3ecbbafc7be200928",
+          "finish": "stop",
+          "evidence": "EとGの位置番号の和は11（6+5=11）、AとFの位置番号の和は10（4+6=10）、CはBより左（1<2）、DとFの位置番号の和は9（3+6=9）、AとEの位置番号の和は9（4+5=9）で、すべての条件を満たしています。",
+          "offset_ms": 423152,
+          "elapsed_ms": 3498
+        },
+        {
+          "request": "request_3",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 16,
+          "request_sha256": "e404658cb28a7e4d8314fc773e66dc3f530c6a053ca4c25abefb5329cca6dfec",
+          "stage": "cross",
+          "incoming": "output_1",
+          "input_tokens": 845,
+          "output_tokens": 116,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_3",
+          "uses": [
+            "source",
+            "policy",
+            "output_1"
+          ],
+          "order": "BCAFGED",
+          "failed": [
+            "2",
+            "3",
+            "4"
+          ],
+          "response_sha256": "37834e460e5b48df55014ce1d9e0f1032820bd72a9c1343b2f94e338eb423f1a",
+          "finish": "stop",
+          "evidence": "BCAFGEDの配置は、条件1（E=4, G=7で和11）、条件2（A=3, F=7で和10）、条件3（C=2, B=1でCが左）、条件4（D=5, F=4で和9）、条件5（A=3, E=6で和9）をすべて満たしています。",
+          "offset_ms": 426731,
+          "elapsed_ms": 2610
+        },
+        {
+          "request": "request_4",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 21,
+          "request_sha256": "dca4f8b7d95cfa919eb813e0a1d7e231b5c75487cc927b71ad2352423a61763e",
+          "stage": "return",
+          "incoming": "output_2",
+          "input_tokens": 1265,
+          "output_tokens": 115,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_4",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "BCDAFEG",
+          "failed": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "response_sha256": "57ff36a464e0b9a5c065101b7706d24638b7e57fcf6a4bb6412c816dd32c36e3",
+          "finish": "stop",
+          "evidence": "EとGの位置番号の和は11（5+6=11）、AとFの位置番号の和は10（4+6=10）、CはBより左（2<3）、DとFの位置番号の和は9（3+6=9）、AとEの位置番号の和は9（4+5=9）で、すべての条件を満たしています。",
+          "offset_ms": 429626,
+          "elapsed_ms": 4321
+        },
+        {
+          "request": "request_5",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 26,
+          "request_sha256": "ac77426284fc345ddc81875d371c581310f72bbc8350b74831ac815915f1db22",
+          "stage": "return",
+          "incoming": "output_3",
+          "input_tokens": 1250,
+          "output_tokens": 110,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_5",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "CBAGEFD",
+          "failed": [
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "response_sha256": "f8becddb8edafcb422893997964ba66702ed13f3df732f9ac78bf22f1cb47ae2",
+          "finish": "stop",
+          "evidence": "CBAGEFDの配置は、条件1（E=6, G=5で和11）、条件2（A=4, F=6で和10）、条件3（C=1, B=2でCが左）、条件4（D=7, F=2で和9）、条件5（A=4, E=5で和9）をすべて満たしています。",
+          "offset_ms": 434424,
+          "elapsed_ms": 3304
+        }
+      ],
+      "audit": {
+        "event_count": 29,
+        "artifact_versions": 36,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_10",
+          "control_11",
+          "control_12",
+          "control_13",
+          "control_14",
+          "control_15",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "control_7",
+          "control_8",
+          "control_9",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "output_4",
+          "output_5",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "reply_2",
+          "reply_3",
+          "reply_4",
+          "reply_5",
+          "request_0",
+          "request_1",
+          "request_2",
+          "request_3",
+          "request_4",
+          "request_5",
+          "source"
+        ],
+        "event_head_sha256": "1526325aa4f857469a38a5c4faab9eee97cc7b9480ce9259bf3f0268758f08d4",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    },
+    "exact/b/card": {
+      "phase": "hold",
+      "rows": [
+        {
+          "request": "request_0",
+          "worker": "lil",
+          "model": "gpt-4.1-2025-04-14",
+          "revision": 8,
+          "request_sha256": "b8398b96dd8cde07df75d224ee87e878474ad00479d22d316998e83a8806d3b1",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1254,
+          "output_tokens": 99,
+          "transport": "received",
+          "dispatched": true,
+          "status": "candidate",
+          "output": "output_0",
+          "uses": [
+            "source",
+            "policy"
+          ],
+          "order": "CBDAFEG",
+          "failed": [
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "response_sha256": "d2fa322cecca0bd479fd39a4405e3701d07da1f55a52e62bd3252af5bad95d8b",
+          "finish": "stop",
+          "evidence": "条件1よりE(4)+G(7)=11、条件2よりA(3)+F(7)=10、条件3よりCはBより左、条件4よりD(2)+F(7)=9、条件5よりA(3)+E(6)=9。全て満たす並びはCBDAFEG。",
+          "offset_ms": 438140,
+          "elapsed_ms": 4378
+        },
+        {
+          "request": "request_1",
+          "worker": "bro",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "revision": 10,
+          "request_sha256": "ae13d96fcfc6ba19800729e938bec99e22b0f19a6bcb019cac5cb9f1045cbebd",
+          "stage": "draft",
+          "incoming": null,
+          "input_tokens": 1253,
+          "output_tokens": 32768,
+          "transport": "received",
+          "dispatched": true,
+          "status": "malformed",
+          "output": null,
+          "response_sha256": "fcc5584769aef14cbd378bc76427ba296baaaa43e27e5532cffe6f0599d0b0ed",
+          "finish": "length",
+          "offset_ms": 442558,
+          "elapsed_ms": 449040
+        }
+      ],
+      "audit": {
+        "event_count": 12,
+        "artifact_versions": 14,
+        "slots_present": [
+          "control_0",
+          "control_1",
+          "control_2",
+          "control_3",
+          "control_4",
+          "control_5",
+          "control_6",
+          "output_0",
+          "policy",
+          "reply_0",
+          "reply_1",
+          "request_0",
+          "request_1",
+          "source"
+        ],
+        "event_head_sha256": "da86754b2de7a477df581d657abbb7c1a84976a0d0c5fcbc695de502353af45b",
+        "structural_integrity": true,
+        "semantic_status": "unassessed",
+        "private_context_exported": false
+      }
+    }
+  },
+  "exact_totals": {
+    "draft": [
+      0,
+      11
+    ],
+    "cross": [
+      1,
+      9
+    ],
+    "return": [
+      1,
+      7
+    ],
+    "same_as_peer": 8,
+    "same_as_own": 0,
+    "return_fixed_rules": 6,
+    "return_broke_rules": 5,
+    "return_trades": 3,
+    "retained": [
+      2,
+      8
+    ]
+  }
+}
